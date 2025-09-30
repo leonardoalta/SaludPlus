@@ -6,7 +6,7 @@ import 'i_pacientes_repository.dart';
 
 class PacientesApiRepository implements IPacientesRepository {
   final _api = ApiClient.instance;
-  static const _base = '/saludplus'; // mapping del controller
+  static const _base = '/saludplus';
 
   void _ensureSuccess(http.Response r) {
     if (r.statusCode < 200 || r.statusCode >= 300) {
@@ -16,20 +16,15 @@ class PacientesApiRepository implements IPacientesRepository {
 
   @override
   Future<List<Paciente>> list({String? search, int page = 1, int size = 20}) async {
-    // Spring Data usa índice 0-based
     final q = '?page=${page - 1}&size=$size';
     final res = await _api.get('$_base$q');
     _ensureSuccess(res);
 
     final body = jsonDecode(res.body);
-    // Si el backend devuelve Page<Dto> -> tiene "content"
     final List content =
         body is Map<String, dynamic> && body['content'] is List ? body['content'] : (body as List);
 
-    return content
-        .cast<Map<String, dynamic>>()
-        .map(Paciente.fromJson)
-        .toList();
+    return content.cast<Map<String, dynamic>>().map(Paciente.fromJson).toList();
   }
 
   @override
@@ -37,7 +32,7 @@ class PacientesApiRepository implements IPacientesRepository {
     final res = await _api.get('$_base/$idPaciente');
     _ensureSuccess(res);
     return Paciente.fromJson(jsonDecode(res.body));
-  }
+    }
 
   @override
   Future<Paciente> create({
@@ -45,12 +40,18 @@ class PacientesApiRepository implements IPacientesRepository {
     required String apellido,
     required int edad,
     required String telefono,
+    required String curp,
+    required String direccion,
+    required String correo,
   }) async {
     final res = await _api.post('$_base', {
       'nombre': nombre,
       'apellido': apellido,
       'edad': edad,
       'telefono': telefono,
+      'curp': curp,
+      'direccion': direccion,
+      'correo': correo,
     });
     _ensureSuccess(res);
     return Paciente.fromJson(jsonDecode(res.body));
@@ -63,30 +64,42 @@ class PacientesApiRepository implements IPacientesRepository {
     required String apellido,
     required int edad,
     required String telefono,
+    required String curp,
+    required String direccion,
+    required String correo,
   }) async {
     final res = await _api.put('$_base/$idPaciente', {
       'nombre': nombre,
       'apellido': apellido,
       'edad': edad,
       'telefono': telefono,
+      'curp': curp,
+      'direccion': direccion,
+      'correo': correo,
     });
     _ensureSuccess(res);
     return Paciente.fromJson(jsonDecode(res.body));
   }
 
-  // (Opcional) soporte a PATCH si lo necesitas en otro flujo
+  // (Opcional) PATCH si lo usas en otro flujo
   Future<Paciente> patch({
     required int idPaciente,
     String? nombre,
     String? apellido,
     int? edad,
     String? telefono,
+    String? curp,
+    String? direccion,
+    String? correo,
   }) async {
     final body = <String, dynamic>{
       if (nombre != null) 'nombre': nombre,
       if (apellido != null) 'apellido': apellido,
       if (edad != null) 'edad': edad,
       if (telefono != null) 'telefono': telefono,
+      if (curp != null) 'curp': curp,
+      if (direccion != null) 'direccion': direccion,
+      if (correo != null) 'correo': correo,
     };
     final res = await _api.patch('$_base/$idPaciente', body);
     _ensureSuccess(res);

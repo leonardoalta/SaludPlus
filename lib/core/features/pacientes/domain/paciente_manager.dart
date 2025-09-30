@@ -2,7 +2,6 @@ import '../../../../core/utils/result.dart';
 import '../data/i_pacientes_repository.dart';
 import '../model/paciente.dart';
 
-/// ÚNICA responsabilidad: reglas/operaciones de Paciente
 class PacienteManager {
   final IPacientesRepository repo;
   PacienteManager(this.repo);
@@ -19,7 +18,14 @@ class PacienteManager {
   Future<Result<Paciente>> crear(Paciente p) async {
     try {
       final nuevo = await repo.create(
-        nombre: p.nombre, apellido: p.apellido, edad: p.edad, telefono: p.telefono);
+        nombre: p.nombre,
+        apellido: p.apellido,
+        edad: p.edad,
+        telefono: p.telefono,
+        curp: p.curp,
+        direccion: p.direccion,
+        correo: p.correo,
+      );
       return Result.ok(nuevo);
     } catch (e) {
       return Result.fail(e.toString());
@@ -34,6 +40,9 @@ class PacienteManager {
         apellido: p.apellido,
         edad: p.edad,
         telefono: p.telefono,
+        curp: p.curp,
+        direccion: p.direccion,
+        correo: p.correo,
       );
       return Result.ok(up);
     } catch (e) {

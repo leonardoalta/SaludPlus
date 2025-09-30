@@ -27,4 +27,24 @@ class Validators {
     }
     return null;
   }
+
+  static String? email(String? v) {
+    if (v == null || v.trim().isEmpty) return 'Requerido';
+    final t = v.trim();
+    if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(t)) return 'Correo inválido';
+    return null;
+  }
+
+  static String? curp(String? v) {
+    if (v == null || v.trim().isEmpty) return 'Requerido';
+    final t = v.trim().toUpperCase();
+    if (!RegExp(r'^[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d$').hasMatch(t)) return 'CURP inválida';
+    return null;
+  }
+
+  static String? direccion(String? v) {
+    if (v == null || v.trim().isEmpty) return 'Requerido';
+    if (v.trim().length < 5) return 'Muy corta';
+    return null;
+  }
 }

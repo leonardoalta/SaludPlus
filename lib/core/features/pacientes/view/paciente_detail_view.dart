@@ -20,6 +20,10 @@ class PacienteDetailView extends StatelessWidget {
               Text('Nombre: ${paciente.nombre} ${paciente.apellido}'),
               Text('Edad: ${paciente.edad}'),
               Text('Teléfono: ${paciente.telefono}'),
+              const SizedBox(height: 8),
+              Text('CURP: ${paciente.curp}'),
+              Text('Correo: ${paciente.correo}'),
+              Text('Dirección: ${paciente.direccion}'),
             ],
           ),
         ),
@@ -27,3 +31,4 @@ class PacienteDetailView extends StatelessWidget {
     );
   }
 }
+

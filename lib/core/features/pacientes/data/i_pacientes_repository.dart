@@ -8,6 +8,9 @@ abstract class IPacientesRepository {
     required String apellido,
     required int edad,
     required String telefono,
+    required String curp,
+    required String direccion,
+    required String correo,
   });
   Future<Paciente> update({
     required int idPaciente,
@@ -15,6 +18,9 @@ abstract class IPacientesRepository {
     required String apellido,
     required int edad,
     required String telefono,
+    required String curp,
+    required String direccion,
+    required String correo,
   });
   Future<void> delete(int idPaciente);
 }

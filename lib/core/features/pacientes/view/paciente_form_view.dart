@@ -19,6 +19,11 @@ class _PacienteFormViewState extends State<PacienteFormView> {
   final _edad = TextEditingController();
   final _telefono = TextEditingController();
 
+  // NUEVOS
+  final _curp = TextEditingController();
+  final _direccion = TextEditingController();
+  final _correo = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -28,6 +33,9 @@ class _PacienteFormViewState extends State<PacienteFormView> {
       _apellido.text = p.apellido;
       _edad.text = p.edad.toString();
       _telefono.text = p.telefono;
+      _curp.text = p.curp;
+      _direccion.text = p.direccion;
+      _correo.text = p.correo;
     }
   }
 
@@ -66,6 +74,30 @@ class _PacienteFormViewState extends State<PacienteFormView> {
               keyboardType: TextInputType.phone,
               validator: Validators.telefono,
             ),
+            const SizedBox(height: 12),
+
+            // NUEVOS CAMPOS
+            TextFormField(
+              controller: _curp,
+              decoration: const InputDecoration(labelText: 'CURP'),
+              textCapitalization: TextCapitalization.characters,
+              validator: Validators.curp,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _direccion,
+              decoration: const InputDecoration(labelText: 'Dirección'),
+              validator: Validators.direccion,
+              maxLines: 2,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _correo,
+              decoration: const InputDecoration(labelText: 'Correo electrónico'),
+              keyboardType: TextInputType.emailAddress,
+              validator: Validators.email,
+            ),
+
             const SizedBox(height: 24),
             FilledButton.icon(
               onPressed: _submit,
@@ -85,12 +117,17 @@ class _PacienteFormViewState extends State<PacienteFormView> {
     final isEdit = widget.paciente != null;
 
     final p = (widget.paciente ??
-        Paciente(idPaciente: 0, nombre: '', apellido: '', edad: 0, telefono: ''))
-        .copyWith(
+        Paciente(
+          idPaciente: 0, nombre: '', apellido: '', edad: 0, telefono: '',
+          curp: '', direccion: '', correo: '',
+        )).copyWith(
       nombre: _nombre.text.trim(),
       apellido: _apellido.text.trim(),
       edad: int.parse(_edad.text.trim()),
       telefono: _telefono.text.trim(),
+      curp: _curp.text.trim().toUpperCase(),
+      direccion: _direccion.text.trim(),
+      correo: _correo.text.trim(),
     );
 
     try {
